@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Icônes & Héros — FC 26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a140e;--panel:#12211a;--panel2:#18291f;--gold:#e6c25a;--gold-deep:#c9a542;
+    --bone:#e8f0e4;--muted:#82977f;--line:#25392c;--check:#0a140e;--evo:#e3a55c;--hero:#6cc7c2;--grass:#43a86a;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;background:var(--bg);color:var(--bone);font-family:'Inter',system-ui,sans-serif;}
+  body{padding-bottom:64px;background:repeating-linear-gradient(180deg,#0a150f 0,#0a150f 48px,#0d1e14 48px,#0d1e14 96px);background-attachment:fixed;}
+  header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#0a140e 0%,#0a140ef2 80%,#0a140ecc 100%);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 14px 10px;}
+  .eyebrow{font-family:'Saira Condensed';font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:var(--grass);}
+  .countrow{display:flex;align-items:baseline;gap:10px;margin-top:2px;}
+  .count{font-family:'Saira Condensed';font-weight:700;font-size:40px;line-height:.9;color:var(--gold);}
+  .total{font-family:'Saira Condensed';font-weight:600;font-size:19px;color:var(--muted);}
+  .pct{margin-left:auto;font-family:'Saira Condensed';font-weight:600;font-size:19px;color:var(--bone);}
+  .bar{height:5px;background:var(--panel2);border-radius:99px;margin-top:9px;overflow:hidden;}
+  .bar > i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2f7a48,var(--grass));transition:width .35s ease;}
+  .controls{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;align-items:center;}
+  .search{flex:1 1 130px;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--bone);
+    border-radius:10px;padding:9px 12px;font-size:14px;font-family:'Inter';}
+  .search::placeholder{color:var(--muted);}
+  .search:focus{outline:none;border-color:var(--gold-deep);}
+  select.flt{flex:1 1 30%;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--bone);
+    border-radius:10px;padding:8px 9px;font-size:12.5px;font-family:'Saira Condensed';font-weight:600;letter-spacing:.03em;}
+  select.flt:focus{outline:none;border-color:var(--gold-deep);}
+  select.flt.act{border-color:var(--gold);color:var(--gold);}
+  .btn{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-family:'Saira Condensed';
+    font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:12px;padding:8px 10px;border-radius:10px;cursor:pointer;white-space:nowrap;}
+  .btn.on{background:var(--grass);color:var(--check);border-color:var(--grass);}
+  .btn.evo.on{background:var(--evo);border-color:var(--evo);}
+  .btn.add{color:var(--gold);border-color:var(--gold-deep);}
+  .reset{flex:none;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:17px;padding:7px 10px;border-radius:10px;cursor:pointer;line-height:1;}
+  main{padding:6px 12px 0;}
+  section{margin-top:16px;}
+  .sechead{display:flex;align-items:center;gap:10px;padding:0 4px 8px;}
+  .secname{font-family:'Saira Condensed';font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:15px;color:var(--bone);}
+  .secline{flex:1;height:1px;background:var(--line);}
+  .seccount{font-family:'Saira Condensed';font-weight:600;font-size:13px;color:var(--gold-deep);}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;}
+  .chip{position:relative;text-align:left;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:10px 11px 9px;transition:transform .08s ease,background .15s,border-color .15s;display:flex;flex-direction:column;gap:5px;overflow:hidden;}
+  .chip:active{transform:scale(.97);}
+  .chip .nm{font-weight:600;font-size:13.5px;color:var(--bone);line-height:1.15;padding-right:46px;padding-left:0;}
+  .chip.hero .nm,.chip.custom .nm{padding-left:20px;}
+  .chip .foot{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;}
+  .chip .meta{font-family:'Saira Condensed';font-weight:600;font-size:11.5px;letter-spacing:.03em;color:var(--muted);text-transform:uppercase;line-height:1.3;}
+  .chip .meta b{color:var(--gold-deep);font-weight:700;}
+  .chip .lg{color:var(--hero);}
+  .chip .tick{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:11px;color:transparent;transition:all .15s;}
+  .chip .badge{position:absolute;top:7px;left:7px;width:17px;height:17px;border-radius:5px;display:none;
+    align-items:center;justify-content:center;font-family:'Saira Condensed';font-weight:700;font-size:11px;}
+  .chip.hero .badge{display:flex;background:#143a38;color:var(--hero);border:1px solid #2f6b66;}
+  .chip .del{position:absolute;top:7px;left:7px;width:18px;height:18px;border-radius:50%;border:none;background:transparent;
+    color:var(--muted);font-size:13px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;}
+  .chip.custom .del{display:flex;}.chip.custom .badge{display:none;}
+  .chip .del:active{color:#e06a6a;}
+  .ovr-in{display:none;width:52px;flex:none;text-align:center;background:var(--panel2);border:1px solid var(--gold-deep);
+    border-radius:8px;color:var(--gold);font-family:'Saira Condensed';font-weight:700;font-size:15px;padding:3px 4px;-moz-appearance:textfield;}
+  .ovr-in::-webkit-outer-spin-button,.ovr-in::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  .ovr-in::placeholder{color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.06em;}
+  .ovr-in:focus{outline:none;border-color:var(--gold);}.ovr-in.low{border-color:var(--evo);color:var(--evo);}
+  .chip.owned{background:linear-gradient(150deg,#3a2f12,#241d0b);border-color:var(--gold-deep);}
+  .chip.owned .nm{color:var(--gold);}.chip.owned .meta{color:#b8a878;}.chip.owned .meta b{color:var(--gold);}
+  .chip.owned .tick{background:var(--gold);border-color:var(--gold);color:var(--check);}
+  .chip.owned .ovr-in{display:block;}.chip.owned.evo{border-color:var(--evo);}
+  .chip .fr{display:flex;align-items:center;gap:5px;flex:none;}
+  .chip .evobtn{display:none;border:1px solid var(--line);background:transparent;color:var(--muted);font-family:'Saira Condensed';font-weight:700;font-size:10px;letter-spacing:.03em;padding:3px 5px;border-radius:6px;cursor:pointer;line-height:1;}
+  .chip.owned .evobtn{display:inline-flex;align-items:center;}
+  .chip .evobtn.on{background:var(--evo);color:#0c0c10;border-color:var(--evo);}
+  .chip .price{border:none;background:transparent;font-size:15px;line-height:1;cursor:pointer;padding:2px 1px;opacity:.85;}
+  .chip .price:active{transform:scale(.85);}
+  .chip .star{position:absolute;top:7px;right:30px;width:20px;height:20px;border:none;background:transparent;color:#55555f;font-size:16px;line-height:1;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;z-index:2;}
+  .chip .star.w{color:#bda0f5;}
+  .chip.want{box-shadow:inset 0 0 0 1.5px #6b58a6;}
+  .btn.want{color:#bda0f5;border-color:#4a3d72;}
+  .btn.want.on{background:#a98cf0;color:#0c0c10;border-color:#a98cf0;}
+  .wantline{font-family:'Saira Condensed';font-weight:600;font-size:12.5px;color:#bda0f5;margin-top:7px;letter-spacing:.03em;}
+  .priceBox{display:none;margin:10px 12px 0;background:linear-gradient(150deg,#241a3a,#181430);border:1px solid #4a3d72;border-radius:12px;padding:11px 13px;}
+  .priceBox.show{display:block;}
+  .pbLabel{font-family:'Saira Condensed';font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:11px;color:#bda0f5;margin-bottom:6px;}
+  .pbInput{width:100%;background:#0c0c10;border:1px solid #4a3d72;color:var(--bone);border-radius:9px;padding:9px 11px;font-size:15px;font-family:'Inter';}
+  .pbInput::placeholder{color:var(--muted);}
+  .pbInput:focus{outline:none;border-color:#a98cf0;}
+  .wrow{padding:8px 0;border-bottom:1px solid #ffffff10;}
+  .wrow:last-child{border-bottom:none;}
+  .wn{font-weight:600;font-size:13.5px;color:var(--bone);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .wprice{border:none;background:transparent;font-size:15px;line-height:1;cursor:pointer;padding:0 2px;opacity:.85;}
+  .wprice:active{transform:scale(.85);}
+  .wr2{display:flex;gap:7px;}
+  .wver{flex:1;min-width:0;background:#0c0c10;border:1px solid #4a3d72;color:var(--bone);border-radius:8px;padding:7px 9px;font-size:13px;font-family:'Inter';}
+  .wpr{width:110px;flex:none;background:#0c0c10;border:1px solid #4a3d72;color:var(--gold);border-radius:8px;padding:7px 9px;font-size:13px;font-family:'Saira Condensed';font-weight:700;text-align:right;}
+  .wver::placeholder,.wpr::placeholder{color:var(--muted);font-weight:400;}
+  .wver:focus,.wpr:focus{outline:none;border-color:#a98cf0;}
+  .pbTotal{margin-top:10px;padding-top:9px;border-top:1px solid #ffffff1a;font-family:'Saira Condensed';font-weight:600;font-size:14px;color:#bda0f5;text-align:right;}
+  .pbTotal b{color:var(--gold);font-size:18px;font-weight:700;}
+  .wtrend{margin-top:5px;font-family:'Saira Condensed';font-weight:600;font-size:11.5px;letter-spacing:.02em;}
+  .wtrend .tdown{color:#6fd08a;}
+  .wtrend .tup{color:#e88a8a;}
+  .wtrend .tflat{color:var(--muted);}
+  .recap{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 2px;}
+  .rchip{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-family:'Saira Condensed';font-weight:600;font-size:12px;color:var(--muted);white-space:nowrap;cursor:pointer;}
+  .rchip:active{transform:scale(.96);}
+  .rchip .rl{color:var(--bone);letter-spacing:.04em;}
+  .rchip b{color:var(--gold);font-weight:700;}
+  .rchip.full{border-color:var(--gold-deep);}
+  .empty{color:var(--muted);font-size:14px;text-align:center;padding:40px 0;}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 16px 8px;line-height:1.5;}
+  .hidden{display:none !important;}
+  .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);background:#1e2a16;border:1px solid #3c6b2a;
+    color:#bfe6a3;font-family:'Saira Condensed';font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13px;
+    padding:8px 16px;border-radius:99px;z-index:50;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .warnbar{background:#3a2410;border-bottom:1px solid #7a4a1c;color:#f0c08a;font-size:12.5px;line-height:1.4;padding:9px 16px;display:none;}
+  .warnbar.show{display:block;}
+  .xiScrim{position:fixed;inset:0;background:#07140cf2;backdrop-filter:blur(4px);z-index:45;display:none;flex-direction:column;}
+  .xiScrim.open{display:flex;}
+  .xiTop{padding:14px 14px 8px;border-bottom:1px solid #1e3a25;}
+  .xiTitle{display:flex;align-items:center;gap:10px;}
+  .xiTitle h2{flex:1;font-family:'Saira Condensed';font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:18px;margin:0;color:var(--bone);}
+  .xiClose{border:1px solid #2f5a3a;background:transparent;color:#bfe6c4;font-size:20px;line-height:1;padding:4px 11px;border-radius:9px;cursor:pointer;}
+  .xiTabs{display:flex;gap:6px;margin-top:10px;overflow-x:auto;}
+  .xiTab{flex:none;border:1px solid #2f5a3a;background:#0e2415;color:#9ec7a6;font-family:'Saira Condensed';font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:12.5px;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap;}
+  .xiTab.on{background:var(--gold);color:#0c0c10;border-color:var(--gold);}
+  .xiSub{font-family:'Saira Condensed';font-weight:600;font-size:13px;color:#9ec7a6;margin-top:9px;}
+  .xiSub b{color:var(--gold);}
+  .xiWrap{flex:1;overflow:auto;display:flex;justify-content:center;padding:10px 12px 28px;}
+  .pitch{position:relative;width:100%;max-width:430px;aspect-ratio:3/4.1;align-self:flex-start;background:linear-gradient(180deg,#1d4a2b,#163a22 50%,#123018);border:2px solid #ffffff22;border-radius:14px;overflow:hidden;}
+  .pitch::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1.5px solid #ffffff2e;}
+  .pitch::after{content:"";position:absolute;left:50%;top:50%;width:92px;height:92px;transform:translate(-50%,-50%);border:1.5px solid #ffffff2e;border-radius:50%;}
+  .pbox{position:absolute;left:50%;transform:translateX(-50%);width:54%;border:1.5px solid #ffffff24;}
+  .pbox.top{top:0;height:13%;border-top:none;}
+  .pbox.bot{bottom:0;height:13%;border-bottom:none;}
+  .tok{position:absolute;transform:translate(-50%,-50%);width:74px;text-align:center;cursor:pointer;z-index:2;}
+  .tok .disc{width:44px;height:44px;margin:0 auto 3px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0c1c12;border:2px dashed #4a6b52;color:#7fa588;font-family:'Saira Condensed';font-weight:700;font-size:14px;position:relative;}
+  .tok.have .disc{background:linear-gradient(150deg,#3a2f12,#241d0b);border:2px solid var(--gold);color:var(--gold);}
+  .tok .pos{font-family:'Saira Condensed';font-weight:700;font-size:9px;letter-spacing:.05em;color:#7fa588;}
+  .tok.have .pos{color:var(--gold-deep);}
+  .tok .nm2{font-size:10px;line-height:1.1;color:#cfe6d3;margin-top:1px;font-weight:500;}
+  .tok.have .nm2{color:var(--bone);}
+  .tok .ov{position:absolute;top:-4px;right:0;background:var(--gold);color:#0c0c10;font-family:'Saira Condensed';font-weight:700;font-size:10px;line-height:1;padding:2px 4px;border-radius:6px;display:none;}
+  .tok.have.hasov .ov{display:block;}
+  .tok .disc.empty{border-style:dashed;border-color:#3f6b4c;background:#0c1c1280;color:#7fb58e;font-size:22px;font-weight:400;}
+  .formBar{display:none;gap:6px;margin-top:9px;overflow-x:auto;}
+  .formChip{flex:none;border:1px solid #2f5a3a;background:#0e2415;color:#9ec7a6;font-family:'Saira Condensed';font-weight:700;font-size:12px;letter-spacing:.03em;padding:6px 11px;border-radius:8px;cursor:pointer;white-space:nowrap;}
+  .formChip.on{background:#1c6b3a;color:#eafff0;border-color:#2f8a4d;}
+  .formChip.clear{color:#e2a3a3;border-color:#5a2f2f;background:#2a1414;}
+  .pickScrim{position:fixed;inset:0;background:#000b;z-index:60;display:none;flex-direction:column;justify-content:flex-end;}
+  .pickScrim.open{display:flex;}
+  .pickSheet{background:var(--panel);border-top:1px solid var(--line);border-radius:16px 16px 0 0;max-height:82vh;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom);}
+  .pickHead{display:flex;align-items:center;gap:10px;padding:14px 16px 6px;}
+  .pickHead h3{flex:1;margin:0;font-family:'Saira Condensed';font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:16px;color:var(--bone);}
+  .pickSearch{margin:6px 16px;background:var(--panel2);border:1px solid var(--line);color:var(--bone);border-radius:10px;padding:10px 12px;font-size:15px;font-family:'Inter';}
+  .pickSearch:focus{outline:none;border-color:var(--gold-deep);}
+  #pClearWrap{padding:0 16px 4px;}
+  .pClear{width:100%;border:1px solid #5a2f2f;background:#2a1414;color:#e2a3a3;font-family:'Saira Condensed';font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:13px;padding:9px;border-radius:10px;cursor:pointer;}
+  .pickList{overflow:auto;padding:6px 12px 18px;display:flex;flex-direction:column;gap:6px;}
+  .pItem{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);cursor:pointer;opacity:.6;}
+  .pItem.elig{opacity:1;border-color:var(--gold-deep);}
+  .pItem:active{transform:scale(.98);}
+  .pItem .pn{flex:1;font-weight:600;font-size:14px;color:var(--bone);}
+  .pItem .usedtag{font-family:'Saira Condensed';font-weight:600;font-size:10px;color:var(--evo);text-transform:uppercase;letter-spacing:.04em;}
+  .pItem .pp{font-family:'Saira Condensed';font-weight:600;font-size:12px;color:var(--muted);text-transform:uppercase;}
+  .pItem .pov{font-family:'Saira Condensed';font-weight:700;color:var(--gold);font-size:15px;min-width:24px;text-align:right;}
+  .pEmpty{color:var(--muted);text-align:center;padding:26px 10px;font-size:13px;line-height:1.5;}
+  .scrim{position:fixed;inset:0;background:#000a;backdrop-filter:blur(3px);z-index:40;display:none;align-items:flex-end;justify-content:center;}
+  .scrim.open{display:flex;}
+  .sheet{width:100%;max-width:460px;background:var(--panel);border:1px solid var(--line);border-bottom:none;border-radius:18px 18px 0 0;
+    padding:18px 18px calc(18px + env(safe-area-inset-bottom));}
+  .sheet h2{font-family:'Saira Condensed';font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:18px;margin:2px 0 14px;color:var(--bone);}
+  .field{margin-bottom:11px;}
+  .field label{display:block;font-family:'Saira Condensed';font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:var(--gold-deep);margin-bottom:5px;}
+  .field input,.field select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--bone);border-radius:10px;padding:10px 12px;font-size:15px;font-family:'Inter';}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--gold-deep);}
+  .row2{display:flex;gap:10px;}.row2 .field{flex:1;}
+  .sheet-actions{display:flex;gap:10px;margin-top:6px;}
+  .sheet-actions button{flex:1;border-radius:10px;padding:12px;font-family:'Saira Condensed';font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;cursor:pointer;border:1px solid var(--line);}
+  .b-cancel{background:transparent;color:var(--muted);}.b-save{background:var(--gold);color:var(--check);border-color:var(--gold);}
+  .expScrim{position:fixed;inset:0;background:#000a;backdrop-filter:blur(3px);z-index:65;display:none;align-items:flex-end;justify-content:center;}
+  .expScrim.open{display:flex;}
+  .field textarea{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--bone);border-radius:10px;padding:10px 12px;font-size:12.5px;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.5;resize:vertical;}
+  .field textarea:focus{outline:none;border-color:var(--gold-deep);}
+  .b-imp{width:100%;border-radius:10px;padding:12px;font-family:'Saira Condensed';font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;cursor:pointer;border:1px solid var(--gold-deep);background:transparent;color:var(--gold);}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Icônes & Héros · EA FC 26</div>
+  <div class="countrow"><span class="count" id="owned">0</span><span class="total" id="total">/ 0</span><span class="pct" id="pct">0%</span></div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="wantline" id="wantline"></div>
+  <div class="controls">
+    <input class="search" id="search" placeholder="Chercher…" autocomplete="off">
+    <button class="btn add" id="addBtn">＋</button>
+    <button class="reset" id="resetBtn" title="Tout décocher">⟲</button>
+    <button class="btn" id="exportBtn">⤓ Extraire</button>
+    <button class="btn" id="acctBtn">☁ Compte</button>
+    <select class="flt" id="champSel"></select>
+    <select class="flt" id="natSel"></select>
+    <select class="flt" id="typeSel"><option value="">Type : tout</option><option value="I">Icônes</option><option value="H">Héros</option></select>
+    <button class="btn" id="filterBtn">Possédées</button>
+    <button class="btn evo" id="evoBtn">À évoluer</button>
+    <button class="btn want" id="wantBtn">★ Mes envies</button>
+    <button class="btn add" id="xiBtn">⚽ XI types</button>
+  </div>
+</header>
+<div class="warnbar" id="warnbar">⚠️ Ce navigateur bloque la sauvegarde (navigation privée ?). Tes coches seront perdues à la fermeture.</div>
+<div class="priceBox" id="priceBox">
+  <div class="pbLabel">★ Prix de mes envies — une ligne par joueur</div>
+  <div id="wishList"></div>
+  <div class="pbTotal">Total estimé : <b id="wishTotal">0</b> <span style="opacity:.6;font-weight:600">coins</span></div>
+</div>
+<div class="recap" id="recap"></div>
+<div class="expScrim" id="authScrim"><div class="sheet" style="max-height:90vh;overflow:auto">
+  <h2 id="authTitle">Synchroniser mes appareils</h2>
+  <div id="authInfo" style="color:var(--muted);font-size:13px;line-height:1.5;margin-bottom:12px"></div>
+  <div id="authForm">
+    <div class="field"><label>Ton code secret (le même partout)</label><input id="syncCode" autocomplete="off" placeholder="ex : mylann-fut-2026"></div>
+    <button class="b-save" id="sync-go" style="width:100%;border-radius:10px;padding:12px;font-family:'Saira Condensed';font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;cursor:pointer;border:1px solid var(--grass);background:var(--grass);color:var(--check)">Activer la synchro</button>
+  </div>
+  <div id="authWhenIn" style="display:none">
+    <div style="font-family:'Saira Condensed';font-weight:600;color:var(--grass);margin-bottom:12px" id="authWho"></div>
+    <button class="b-imp" id="sync-stop">Arrêter la synchro sur cet appareil</button>
+  </div>
+  <div id="authMsg" style="margin-top:10px;font-family:'Saira Condensed';font-weight:600;font-size:13px;text-align:center"></div>
+  <button class="b-cancel" id="auth-close" style="width:100%;margin-top:12px;border-radius:10px;padding:11px;font-family:'Saira Condensed';font-weight:700;text-transform:uppercase;font-size:13px;cursor:pointer;border:1px solid var(--line)">Fermer</button>
+</div></div>
+<main id="main"></main>
+<footer>Coche puis écris la <b>générale</b>. Filtre par championnat ou nationalité pour monter tes XI. <span style="color:var(--hero)">H</span> = Héros. Championnat = club le plus marquant.<br>Sauvegarde automatique sur cet appareil.</footer>
+
+<div class="toast" id="toast">Sauvegardé ✓</div>
+
+<div class="xiScrim" id="xiScrim">
+  <div class="xiTop">
+    <div class="xiTitle"><h2 id="xiName">XI types</h2><button class="xiClose" id="xiClose">✕</button></div>
+    <div class="xiTabs" id="xiTabs"></div>
+    <div class="xiSub" id="xiSub"></div>
+    <div class="formBar" id="formBar"></div>
+  </div>
+  <div class="xiWrap"><div class="pitch" id="pitch"><span class="pbox top"></span><span class="pbox bot"></span></div></div>
+</div>
+<div class="pickScrim" id="pickScrim"><div class="pickSheet">
+  <div class="pickHead"><h3 id="pickPos">Choisir</h3><button class="xiClose" id="pickClose">✕</button></div>
+  <input class="pickSearch" id="pickSearch" placeholder="Chercher un joueur coché…" autocomplete="off">
+  <div id="pClearWrap" style="display:none"><button class="pClear" id="pClear">✕ Retirer du poste</button></div>
+  <div class="pickList" id="pickList"></div>
+</div></div>
+<div class="expScrim" id="expScrim"><div class="sheet" style="max-height:88vh;overflow:auto">
+  <h2>Extraire / Importer</h2>
+  <div class="field"><label>Ma collec — copie-colle ça</label>
+    <textarea id="expText" readonly rows="10"></textarea></div>
+  <div class="sheet-actions">
+    <button class="b-cancel" id="exp-close">Fermer</button>
+    <button class="b-save" id="exp-copy">Copier</button>
+  </div>
+  <div class="field" style="margin-top:16px"><label>Importer une sauvegarde (colle un code FC26|…)</label>
+    <textarea id="impText" rows="3" placeholder="FC26|..."></textarea></div>
+  <button class="b-imp" id="imp-do">Restaurer</button>
+  <div id="impStatus" style="margin-top:8px;font-family:'Saira Condensed';font-weight:600;font-size:13px;color:var(--muted);text-align:center"></div>
+</div></div>
+
+<div class="scrim" id="scrim"><div class="sheet">
+  <h2>Ajouter une Icône / un Héros</h2>
+  <div class="field"><label>Nom</label><input id="f-name" placeholder="ex : Clarence Seedorf" autocomplete="off"></div>
+  <div class="field"><label>Poste / placement</label><select id="f-sec"></select></div>
+  <div class="row2">
+    <div class="field"><label>Poste (carte)</label><input id="f-pos" placeholder="ex : CM" autocomplete="off"></div>
+    <div class="field"><label>Général</label><input id="f-ovr" type="number" inputmode="numeric" min="40" max="99" placeholder="ex : 89"></div>
+  </div>
+  <div class="field"><label>Championnat</label><select id="f-lg"></select></div>
+  <div class="sheet-actions"><button class="b-cancel" id="f-cancel">Annuler</button><button class="b-save" id="f-save">Ajouter</button></div>
+</div></div>
+
+<script>
+// [nom, poste, nation, championnats(codes séparés par virgule), type I=Icône H=Héros]
+const BASE=[
+["GK",[
+["Oliver Kahn","GK","ALL","GER","I"],["Gianluigi Buffon","GK","ITA","ITA","I"],["Edwin van der Sar","GK","NED","NED,ENG","I"],
+["Iker Casillas","GK","ESP","ESP,POR","I"],["Lev Yashin","GK","RUS","AUT","I"],["Peter Schmeichel","GK","DEN","ENG","I"],
+["Petr Čech","GK","CZE","ENG","I"],
+["Jorge Campos","GK","MEX","USA","H"],["Jerzy Dudek","GK","POL","ENG","H"],["Tim Howard","GK","USA","ENG","H"]
+]],
+["Défenseurs centraux",[
+["Franco Baresi","CB","ITA","ITA","I"],["Paolo Maldini","CB/LB","ITA","ITA","I"],["Alessandro Nesta","CB","ITA","ITA","I"],
+["Fabio Cannavaro","CB","ITA","ITA,ESP","I"],["Carles Puyol","CB","ESP","ESP","I"],["Rio Ferdinand","CB","ENG","ENG","I"],
+["Nemanja Vidić","CB","SRB","ENG","I"],["Sol Campbell","CB","ENG","ENG","I"],["Ronald Koeman","CB","NED","NED,ESP","I"],
+["Laurent Blanc","CB","FRA","FRA,ITA","I"],["Bobby Moore","CB","ENG","ENG","I"],["Giorgio Chiellini","CB","ITA","ITA","I"],
+["Marcel Desailly","CB/CDM","FRA","ITA,ENG","I"],["Fernando Hierro","CB/CDM","ESP","ESP","I"],["Franz Beckenbauer","CB/CDM","ALL","GER","I"],
+["Jamie Carragher","CB","ENG","ENG","H"],["Ricardo Carvalho","CB","POR","POR","H"],["Iván Córdoba","CB","COL","ITA","H"],
+["Ledley King","CB","ENG","ENG","H"],["Jürgen Kohler","CB","ALL","GER","H"],["Vincent Kompany","CB","BEL","ENG","H"],
+["Lúcio","CB","BRA","ITA","H"],["Rafa Márquez","CB","MEX","ESP","H"],["Jaap Stam","CB","NED","ENG","H"]
+]],
+["Latéraux gauches",[
+["Roberto Carlos","LB","BRA","ESP","I"],["Ashley Cole","LB","ENG","ENG","I"],["Marcelo","LB","BRA","ESP","I"],
+["Joan Capdevila","LB","ESP","ESP","H"],["Bixente Lizarazu","LB","FRA","GER","H"],["John Arne Riise","LB","NOR","ENG","H"]
+]],
+["Latéraux droits",[
+["Cafú","RB","BRA","ITA","I"],["Javier Zanetti","RB/CM","ARG","ITA","I"],["Gianluca Zambrotta","RB/LB","ITA","ITA","I"],
+["Lilian Thuram","RB/CB","FRA","ITA","I"],["Philipp Lahm","RB/LB","ALL","GER","I"],["Carlos Alberto","RB/CB","BRA","AUT","I"],
+["Maicon","RB","BRA","ITA","H"],["Míchel Salgado","RB","ESP","ESP","H"]
+]],
+["Milieux défensifs",[
+["Claude Makélélé","CDM","FRA","ENG,ESP","I"],["Patrick Vieira","CDM/CM","FRA","ENG","I"],["Roy Keane","CDM/CM","IRL","ENG","I"],
+["Gennaro Gattuso","CDM","ITA","ITA","I"],["Michael Essien","CDM/CM","GHA","ENG","I"],["Emmanuel Petit","CDM","FRA","ENG,FRA","I"],
+["Bastian Schweinsteiger","CDM/CM","ALL","GER","I"],["Lothar Matthäus","CDM/CM","ALL","GER,ITA","I"],["Frank Rijkaard","CDM/CM","NED","NED,ITA","I"],
+["Daniele De Rossi","CDM/CM","ITA","ITA","H"],["Javier Mascherano","CDM/CB","ARG","ENG","H"]
+]],
+["Milieux centraux",[
+["Andrea Pirlo","CM","ITA","ITA","I"],["Toni Kroos","CM","ALL","GER,ESP","I"],["Xavi","CM","ESP","ESP","I"],
+["Andrés Iniesta","CM/CAM","ESP","ESP","I"],["Frank Lampard","CM","ENG","ENG","I"],["Steven Gerrard","CM","ENG","ENG","I"],
+["Paul Scholes","CM","ENG","ENG","I"],["Juan Sebastián Verón","CM","ARG","ITA,ENG","I"],["Bobby Charlton","CM/CAM","ENG","ENG","I"],
+["Tim Cahill","CM","AUS","ENG","H"],["Claudio Marchisio","CM","ITA","ITA","H"],["Blaise Matuidi","CM/CDM","FRA","FRA","H"],
+["Ramires","CM","BRA","ENG","H"],["Yaya Touré","CM/CDM","CIV","ENG","H"],["Zé Roberto","CM/LM","BRA","GER","H"],["Park Ji-sung","CM/RM","KOR","ENG","H"]
+]],
+["Milieux offensifs",[
+["Zinédine Zidane","CAM","FRA","ITA,ESP","I"],["Kaká","CAM","BRA","ITA","I"],["Francesco Totti","CAM/ST","ITA","ITA","I"],
+["Juan Román Riquelme","CAM","ARG","ESP","I"],["Gheorghe Hagi","CAM","ROU","ESP","I"],["Roberto Baggio","CAM/CF","ITA","ITA","I"],
+["Dennis Bergkamp","CAM/ST","NED","ENG,NED","I"],["Sócrates","CAM","BRA","AUT","I"],["Zico","CAM","BRA","AUT","I"],
+["Pavel Nedvěd","CAM/LM","CZE","ITA","I"],["Gianfranco Zola","CAM/CF","ITA","ENG,ITA","I"],["Michael Laudrup","CAM/CF","DEN","ESP","I"],
+["Ruud Gullit","CF/CAM","NED","ITA","I"],["Rivellino","CAM/CM","BRA","AUT","I"],["Diego Maradona","CAM/ST","ARG","ITA","I"],["Johan Cruyff","CAM/ST","NED","NED,ESP","I"],
+["Pablo Aimar","CAM","ARG","POR","H"],["Thomas Brolin","CAM/ST","SUE","ITA","H"],["Joe Cole","CAM/LM","ENG","ENG","H"],
+["Clint Dempsey","CAM/ST","USA","USA","H"],["Landon Donovan","CAM/ST","USA","USA","H"],["Guti","CAM/CM","ESP","ESP","H"],
+["Marek Hamšík","CM/CAM","SVK","ITA","H"],["Jari Litmanen","CAM/ST","FIN","NED","H"],["Hidetoshi Nakata","CAM/CM","JPN","ITA","H"],
+["Mohammed Noor","CAM","KSA","SAU","H"],["JJ Okocha","CAM","NGA","FRA","H"],["Lars Ricken","CAM/CM","ALL","GER","H"],
+["Tomáš Rosický","CAM/CM","CZE","GER","H"],["Rui Costa","CAM","POR","ITA","H"],["Wesley Sneijder","CAM","NED","ITA","H"],
+["Alexander Mostovoi","CAM","RUS","ESP","H"],["Saeed Al-Owairan","CAM/RW","KSA","SAU","H"]
+]],
+["Ailiers",[
+["Luis Figo","RW","POR","ESP","I"],["Franck Ribéry","LW","FRA","GER,FRA","I"],["Arjen Robben","RW","NED","GER","I"],
+["Robert Pirès","LM/LW","FRA","ENG,FRA","I"],["John Barnes","LW","ENG","ENG","I"],["Garrincha","RW","BRA","AUT","I"],
+["George Best","RW/LW","NIR","ENG","I"],["Jairzinho","RW","BRA","AUT","I"],["Gareth Bale","RW/ST","WAL","ENG,ESP","I"],
+["Ronaldinho","LW/CAM","BRA","ESP","I"],["Rivaldo","LW/CAM","BRA","ESP","I"],["Hristo Stoichkov","LW/ST","BUL","ESP","I"],["David Beckham","RM/CM","ENG","ENG,ESP","I"],
+["DaMarcus Beasley","LM","USA","NED","H"],["David Ginola","LW","FRA","FRA","H"],["Ludovic Giuly","RW","FRA","ESP","H"],
+["Sidney Govou","RW","FRA","FRA","H"],["Eden Hazard","LW/CAM","BEL","ENG","H"],["Harry Kewell","LW","AUS","ENG","H"],
+["Dirk Kuyt","RM/ST","NED","ENG","H"],["Fredrik Ljungberg","RM/RW","SUE","ENG","H"],["Steve McManaman","RW/CAM","ENG","ESP","H"],
+["Paulo Futre","LW/CAM","POR","POR","H"],["Ricardo Quaresma","RW","POR","POR","H"],["Abedi Pelé","LW/CAM","GHA","FRA","H"]
+]],
+["Attaquants",[
+["Ronaldo Nazário","ST","BRA","ESP,ITA","I"],["Pelé","CF/ST","BRA","AUT","I"],["Zlatan Ibrahimović","ST","SUE","ITA,FRA","I"],
+["Eusébio","ST/CF","POR","POR","I"],["Gerd Müller","ST","ALL","GER","I"],["Ferenc Puskás","ST/CF","HUN","ESP","I"],
+["Alan Shearer","ST","ENG","ENG","I"],["Thierry Henry","ST/LW","FRA","ENG","I"],["Didier Drogba","ST","CIV","ENG","I"],
+["Samuel Eto'o","ST","CMR","ESP,ITA","I"],["Ruud van Nistelrooy","ST","NED","ENG","I"],["Robin van Persie","ST","NED","ENG","I"],
+["Fernando Torres","ST","ESP","ENG,ESP","I"],["Raúl","ST/CF","ESP","ESP","I"],["Hugo Sánchez","ST","MEX","ESP","I"],
+["Andriy Shevchenko","ST","UKR","ITA","I"],["Michael Owen","ST","ENG","ENG","I"],["Wayne Rooney","ST/CAM","ENG","ENG","I"],
+["Ian Rush","ST","WAL","ENG","I"],["Ian Wright","ST","ENG","ENG","I"],["Gary Lineker","ST","ENG","ENG","I"],
+["Henrik Larsson","ST","SUE","ESP,AUT","I"],["Patrick Kluivert","ST","NED","ESP,NED","I"],["Hernán Crespo","ST","ARG","ITA","I"],
+["Davor Šuker","ST","CRO","ESP","I"],["Miroslav Klose","ST","ALL","GER,ITA","I"],["Emilio Butragueño","ST/CF","ESP","ESP","I"],
+["Luis Hernández","ST","MEX","AUT","I"],["Kenny Dalglish","ST/CF","ECO","ENG","I"],["Eric Cantona","CF/ST","FRA","ENG,FRA","I"],
+["Bum-Kun Cha","ST/RW","KOR","GER","I"],["Mario Kempes","ST","ARG","ESP","I"],["Marco van Basten","ST","NED","ITA,NED","I"],["Alessandro Del Piero","ST/CAM","ITA","ITA","I"],
+["Sami Al-Jaber","ST","KSA","SAU","H"],["Dimitar Berbatov","ST","BUL","ENG","H"],["Peter Crouch","ST","ENG","ENG","H"],
+["Antonio Di Natale","ST","ITA","ITA","H"],["Diego Forlán","ST","URU","ESP","H"],["Mario Gomez","ST","ALL","GER","H"],
+["Nwankwo Kanu","ST/CF","NGA","NED","H"],["Robbie Keane","ST","IRL","ENG","H"],["Diego Milito","ST","ARG","ITA","H"],
+["Fernando Morientes","ST","ESP","ESP","H"],["Jean-Pierre Papin","ST","FRA","FRA","H"],["Wojciech Smolarek","ST/LW","POL","NED","H"],
+["Ole Gunnar Solskjær","ST","NOR","ENG","H"],["Carlos Tévez","ST","ARG","ENG","H"],["Gianluca Vialli","ST","ITA","ITA","H"],
+["Rudi Völler","ST","ALL","ITA","H"],["Iván Zamorano","ST","CHI","ITA","H"]
+]]
+];
+
+const LG_LABEL={ENG:"Premier League",ESP:"La Liga",ITA:"Serie A",GER:"Bundesliga",FRA:"Ligue 1",NED:"Eredivisie",POR:"Primeira Liga",SAU:"Saudi Pro League",USA:"MLS",AUT:"Autres"};
+const LG_SHORT={ENG:"PL",ESP:"LIGA",ITA:"SERIE A",GER:"BUND",FRA:"L1",NED:"ERE",POR:"POR",SAU:"SAU",USA:"MLS",AUT:"AUT"};
+const LG_ORDER=["ENG","ESP","ITA","GER","FRA","NED","POR","SAU","USA","AUT"];
+
+const KEY="fc26-icons-owned-v1",CKEY="fc26-icons-custom-v1",OKEY="fc26-icons-ovr-v1",WKEY="fc26-icons-wanted-v1",PKEY="fc26-icons-wantprice-v1",WPKEY="fc26-icons-wishprices-v1",EVOKEY="fc26-icons-evo-v1";
+/* ===== SYNCHRO MULTI-APPAREILS (Supabase) — colle tes 2 valeurs ci-dessous ===== */
+const SUPA_URL="https://onuybrapwwfuvfcggjdm.supabase.co";      /* ex : https://abcd1234.supabase.co */
+const SUPA_KEY="sb_publishable_fWqKa2waBuHmzlZ2no_Bsg_hdMjy6hx";  /* la cle "anon public" */
+const SYNC_ON=(SUPA_URL.indexOf("http")===0 && SUPA_KEY.length>20 && window.supabase);
+let supa=SYNC_ON?window.supabase.createClient(SUPA_URL,SUPA_KEY):null;
+let cloudT=null;
+const DEFAULT_OWNED=["Oliver Kahn","Iker Casillas","Paolo Maldini","Alessandro Nesta","Carles Puyol","Fabio Cannavaro","Giorgio Chiellini","Ronald Koeman","Bobby Moore","Sol Campbell","Marcel Desailly","Vincent Kompany","Rafa Márquez","Roberto Carlos","Marcelo","Bixente Lizarazu","Javier Zanetti","Lilian Thuram","Carlos Alberto","Patrick Vieira","Emmanuel Petit","Steven Gerrard","Andrés Iniesta","Tim Cahill","Blaise Matuidi","Claudio Marchisio","Park Ji-sung","Zinédine Zidane","Kaká","Juan Román Riquelme","Gheorghe Hagi","Roberto Baggio","Pavel Nedvěd","Rivellino","Diego Maradona","Pablo Aimar","Clint Dempsey","Hidetoshi Nakata","Mohammed Noor","JJ Okocha","Saeed Al-Owairan","Luis Figo","George Best","Ronaldinho","David Beckham","DaMarcus Beasley","David Ginola","Sidney Govou","Harry Kewell","Dirk Kuyt","Abedi Pelé","Pelé","Gerd Müller","Alan Shearer","Didier Drogba","Andriy Shevchenko","Hugo Sánchez","Ian Rush","Ian Wright","Patrick Kluivert","Davor Šuker","Eric Cantona","Diego Forlán","Antonio Di Natale","Jorge Campos","Jamie Carragher","Philipp Lahm","Juan Sebastián Verón","Wesley Sneijder","Robert Pirès","Henrik Larsson","Dimitar Berbatov","Sami Al-Jaber"];
+const EVO_MAX=86;
+const store={mode:"memory",mem:{},
+  async init(){try{await window.storage.set("__probe__","1");const p=await window.storage.get("__probe__");if(p&&p.value==="1"){this.mode="claude";return;}}catch(e){}
+    try{localStorage.setItem("__probe__","1");if(localStorage.getItem("__probe__")==="1"){localStorage.removeItem("__probe__");this.mode="local";return;}}catch(e){}this.mode="memory";},
+  async get(k){if(this.mode==="claude"){try{const r=await window.storage.get(k);return r&&r.value!=null?r.value:null;}catch(e){return null;}}
+    if(this.mode==="local"){try{return localStorage.getItem(k);}catch(e){return null;}}return this.mem[k]!=null?this.mem[k]:null;},
+  async set(k,v){let ok=false;
+    if(this.mode==="claude"){try{await window.storage.set(k,v);ok=true;}catch(e){ok=false;}}
+    else if(this.mode==="local"){try{localStorage.setItem(k,v);ok=true;}catch(e){ok=false;}}
+    else{this.mem[k]=v;ok=true;}
+    if(typeof scheduleHash==="function")scheduleHash();
+    if(typeof scheduleCloud==="function")scheduleCloud();return ok;}};
+
+let owned=new Set(),custom=[],ovr={},wanted=new Set(),priceMap={},evoSet=new Set(),storageOK=false,toastT=null;
+let query="",filterOwned=false,filterEvo=false,filterWant=false,fChamp="",fNat="",fType="";
+
+function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),1100);}
+function flashSaved(){if(!storageOK)return;showToast("Sauvegardé ✓");}
+
+const main=document.getElementById("main");
+// remplir le formulaire d'ajout
+const selSec=document.getElementById("f-sec");
+BASE.forEach((s,i)=>{const o=document.createElement("option");o.value=i;o.textContent=s[0];selSec.appendChild(o);});
+selSec.value=5;
+const fLg=document.getElementById("f-lg");
+fLg.innerHTML='<option value="">—</option>'+LG_ORDER.map(c=>'<option value="'+c+'">'+LG_LABEL[c]+'</option>').join("");
+
+const BASE_NAMES=new Set(BASE.flatMap(s=>s[1].map(p=>p[0])));
+const SECABBR=["GK","DC","DG","DD","MDF","MC","MOF","AIL","ATT"];
+const FLAT=BASE.flatMap(s=>s[1].map(p=>p[0]));
+const NAME2I={},I2NAME={};FLAT.forEach((n,i)=>{NAME2I[n]=i;I2NAME[i]=n;});
+function stateObj(){
+  const idx=set=>[...set].map(n=>NAME2I[n]).filter(x=>x!=null);
+  const vo={};Object.keys(ovr).forEach(n=>{if(NAME2I[n]!=null)vo[NAME2I[n]]=ovr[n];});
+  const po={};Object.keys(priceMap).forEach(n=>{if(NAME2I[n]!=null)po[NAME2I[n]]=priceMap[n];});
+  return {o:idx(owned),w:idx(wanted),e:idx(evoSet),v:vo,pm:po,m:myteam,c:custom};
+}
+function loadFromState(s){
+  owned=new Set((s.o||[]).map(i=>I2NAME[i]).filter(Boolean));
+  wanted=new Set((s.w||[]).map(i=>I2NAME[i]).filter(Boolean));
+  evoSet=new Set((s.e||[]).map(i=>I2NAME[i]).filter(Boolean));
+  ovr={};Object.keys(s.v||{}).forEach(i=>{const n=I2NAME[i];if(n)ovr[n]=s.v[i];});
+  priceMap={};Object.keys(s.pm||{}).forEach(i=>{const n=I2NAME[i];if(n)priceMap[n]=s.pm[i];});
+  myteam=s.m||{formation:"4-3-3",squads:{}};
+  custom=(s.c||[]).filter(c=>!BASE_NAMES.has(c.id));
+}
+let hashT=null;
+function scheduleHash(){clearTimeout(hashT);hashT=setTimeout(writeHash,350);}
+function writeHash(){try{history.replaceState(null,"","#"+encodeURIComponent(JSON.stringify(stateObj())));}catch(e){}}
+function readHash(){try{if(location.hash&&location.hash.length>1)return JSON.parse(decodeURIComponent(location.hash.slice(1)));}catch(e){}return null;}
+function buildSections(){
+  return BASE.map((s,i)=>{
+    const players=s[1].map(p=>({id:p[0],n:p[0],p:p[1],c:p[2],lg:p[3],t:p[4],isCustom:false}));
+    custom.filter(c=>c.sec===i && !BASE_NAMES.has(c.id)).forEach(c=>players.push({id:c.id,n:c.n,p:c.p||"—",c:c.c||"",lg:c.lg||"",t:"I",isCustom:true}));
+    return {name:s[0],players};
+  });
+}
+function isLow(id){return evoSet.has(id);}
+function lgTags(lg){if(!lg)return"";return lg.split(",").map(c=>'<span class="lg">'+(LG_SHORT[c]||c)+'</span>').join(" ");}
+
+// menus déroulants de filtre
+const champSel=document.getElementById("champSel");
+champSel.innerHTML='<option value="">Championnat : tous</option>'+LG_ORDER.map(c=>'<option value="'+c+'">'+LG_LABEL[c]+'</option>').join("");
+const natSel=document.getElementById("natSel");
+const allNats=[...new Set(BASE.flatMap(s=>s[1].map(p=>p[2])))].sort();
+natSel.innerHTML='<option value="">Nation : toutes</option>'+allNats.map(n=>'<option value="'+n+'">'+n+'</option>').join("");
+
+function render(){
+  const secs=buildSections();main.innerHTML="";
+  secs.forEach((sec)=>{
+    const el=document.createElement("section");
+    const head=document.createElement("div");head.className="sechead";
+    head.innerHTML='<span class="secname">'+sec.name+'</span><span class="secline"></span><span class="seccount"></span>';
+    el.appendChild(head);
+    const grid=document.createElement("div");grid.className="grid";
+    sec.players.forEach(pl=>{
+      const c=document.createElement("button");
+      c.className="chip"+(pl.t==="H"?" hero":"")+(pl.isCustom?" custom":"")+(owned.has(pl.id)?" owned":"")+(isLow(pl.id)?" evo":"")+(wanted.has(pl.id)?" want":"");
+      c.dataset.id=pl.id;c.dataset.name=pl.n.toLowerCase();c.dataset.lg=pl.lg;c.dataset.c=pl.c;c.dataset.t=pl.t;
+      const val=ovr[pl.id]!=null?ovr[pl.id]:"";
+      const tags=lgTags(pl.lg);
+      c.innerHTML='<span class="tick">✓</span><button class="star'+(wanted.has(pl.id)?' w':'')+'" title="Je le veux">'+(wanted.has(pl.id)?'★':'☆')+'</button>'+
+        (pl.isCustom?'<button class="del" title="Supprimer">✕</button>':'<span class="badge">H</span>')+
+        '<span class="nm">'+pl.n+'</span>'+
+        '<div class="foot"><span class="meta"><b>'+pl.p+'</b> · '+pl.c+(tags?'<br>'+tags:'')+'</span>'+
+        '<span class="fr"><button class="evobtn'+(isLow(pl.id)?' on':'')+'" title="Marquer à évoluer">EVO</button><button class="price" title="Prix (Futbin)">💰</button>'+
+        '<input class="ovr-in'+(isLow(pl.id)?' low':'')+'" type="number" inputmode="numeric" min="40" max="99" placeholder="GÉN" value="'+val+'"></span></div>';
+      c.addEventListener("click",e=>{
+        if(e.target.classList.contains("star")){e.stopPropagation();toggleWant(pl.id,c);return;}
+        if(e.target.classList.contains("evobtn")){e.stopPropagation();toggleEvo(pl.id,c);return;}
+        if(e.target.classList.contains("price")){e.stopPropagation();window.open("https://www.futbin.com/players?search="+encodeURIComponent(pl.n),"_blank");return;}
+        if(e.target.classList.contains("del")){e.stopPropagation();removeCustom(pl.id);return;}
+        if(e.target.classList.contains("ovr-in"))return;
+        toggle(pl.id);
+      });
+      const inp=c.querySelector(".ovr-in");
+      inp.addEventListener("click",e=>e.stopPropagation());
+      inp.addEventListener("input",e=>{
+        let v=parseInt(e.target.value,10);
+        if(isNaN(v))delete ovr[pl.id];else{v=Math.max(40,Math.min(99,v));ovr[pl.id]=v;}
+        saveOvr();
+      });
+      grid.appendChild(c);
+    });
+    el.appendChild(grid);main.appendChild(el);
+  });
+  applyFilter();update();
+}
+function toggle(id){
+  if(owned.has(id))owned.delete(id);else owned.add(id);
+  const chip=main.querySelector('.chip[data-id="'+CSS.escape(id)+'"]');
+  if(chip){chip.classList.toggle("owned",owned.has(id));chip.classList.toggle("evo",isLow(id));
+    if(owned.has(id)){const inp=chip.querySelector(".ovr-in");setTimeout(()=>inp.focus(),60);}}
+  saveOwned();update();if(filterOwned||filterEvo)applyFilter();
+  if(!owned.has(id)&&evoSet.has(id)){evoSet.delete(id);saveEvo();}
+}
+function toggleWant(id,chip){
+  if(wanted.has(id))wanted.delete(id);else wanted.add(id);
+  const on=wanted.has(id);
+  if(chip){chip.classList.toggle("want",on);const st=chip.querySelector(".star");if(st){st.classList.toggle("w",on);st.textContent=on?"★":"☆";}}
+  saveWanted();updateWantCount();if(filterWant){applyFilter();renderWishList();}
+}
+function toggleEvo(id,chip){
+  if(evoSet.has(id))evoSet.delete(id);else evoSet.add(id);
+  const on=evoSet.has(id);
+  if(chip){chip.classList.toggle("evo",on);const b=chip.querySelector(".evobtn");if(b)b.classList.toggle("on",on);const inp=chip.querySelector(".ovr-in");if(inp)inp.classList.toggle("low",on);}
+  saveEvo();update();if(filterEvo)applyFilter();
+}
+async function saveEvo(){if(await store.set(EVOKEY,JSON.stringify([...evoSet])))flashSaved();}
+function updateWantCount(){const n=wanted.size;const got=[...wanted].filter(x=>owned.has(x)).length;
+  document.getElementById("wantBtn").textContent=n>0?("★ Mes envies · "+n):"★ Mes envies";
+  const wl=document.getElementById("wantline");
+  wl.textContent=n>0?("★ "+n+" envie"+(n>1?"s":"")+" · "+got+" déjà obtenue"+(got>1?"s":"")):"★ Touche l'étoile d'une carte pour la cibler";
+}
+function parsePrice(s){if(!s)return 0;s=(""+s).toLowerCase().trim();let m=1;
+  if(/m$/.test(s)){m=1e6;s=s.replace(/m$/,"");}else if(/k$/.test(s)){m=1e3;s=s.replace(/k$/,"");}
+  s=s.replace(/\s/g,"").replace(/,/,".").replace(/[^0-9.]/g,"");const n=parseFloat(s);return isNaN(n)?0:Math.round(n*m);}
+function fmtPrice(n){if(n>=1e6)return (Math.round(n/1e5)/10).toString().replace(".",",")+" M";if(n>=1e3)return Math.round(n/1e3)+" K";return ""+Math.round(n);}
+function computeWishTotal(){let t=0;[...wanted].forEach(id=>{const pm=priceMap[id];if(pm&&pm.p)t+=parsePrice(pm.p);});document.getElementById("wishTotal").textContent=fmtPrice(t);}
+function renderWishList(){
+  const wl=document.getElementById("wishList");const ids=[...wanted];
+  if(ids.length===0){wl.innerHTML='<div style="color:var(--muted);font-size:13px;padding:8px 2px">Touche l\'étoile ☆ des joueurs que tu veux, ils apparaîtront ici à chiffrer.</div>';document.getElementById("wishTotal").textContent="0";return;}
+  wl.innerHTML="";
+  ids.forEach(id=>{
+    const pm=priceMap[id]||{};
+    const row=document.createElement("div");row.className="wrow";
+    row.innerHTML='<div class="wn"><span>'+id+'</span><button class="wprice" title="Prix Futbin">💰</button></div><div class="wr2"><input class="wver" placeholder="carte (ex : Prime)"><input class="wpr" inputmode="decimal" placeholder="prix (ex : 1,4M)"></div><div class="wtrend"></div>';
+    const ver=row.querySelector(".wver"),pr=row.querySelector(".wpr"),tr=row.querySelector(".wtrend");
+    ver.value=pm.v||"";pr.value=pm.p||"";tr.innerHTML=trendHtml(pm.hist);
+    row.querySelector(".wprice").addEventListener("click",()=>window.open("https://www.futbin.com/players?search="+encodeURIComponent(id),"_blank"));
+    ver.addEventListener("input",()=>{priceMap[id]=priceMap[id]||{};priceMap[id].v=ver.value;savePrices();});
+    pr.addEventListener("input",()=>{priceMap[id]=priceMap[id]||{};priceMap[id].p=pr.value;savePrices();computeWishTotal();});
+    pr.addEventListener("change",()=>{logPrice(id,pr.value);tr.innerHTML=trendHtml((priceMap[id]||{}).hist);});
+    wl.appendChild(row);
+  });
+  computeWishTotal();
+}
+async function savePrices(){await store.set(WPKEY,JSON.stringify(priceMap));flashSaved();}
+function logPrice(id,txt){const val=parsePrice(txt);if(!val)return;priceMap[id]=priceMap[id]||{};
+  const h=priceMap[id].hist=priceMap[id].hist||[];const today=new Date().toISOString().slice(0,10);const last=h[h.length-1];
+  if(!last||last.p!==val){h.push({d:today,p:val});if(h.length>10)h.shift();}else{last.d=today;}
+  savePrices();}
+function trendHtml(h){
+  if(!h||h.length===0)return "";
+  if(h.length===1)return '<span class="tflat">1er prix relevé le '+h[0].d+'</span>';
+  const a=h[h.length-2],b=h[h.length-1];
+  if(b.p<a.p){const pct=Math.round((a.p-b.p)/a.p*100);return '<span class="tdown">▼ en baisse · -'+fmtPrice(a.p-b.p)+' ('+pct+'%) depuis '+a.d+'</span>';}
+  if(b.p>a.p){const pct=Math.round((b.p-a.p)/a.p*100);return '<span class="tup">▲ en hausse · +'+fmtPrice(b.p-a.p)+' ('+pct+'%) depuis '+a.d+'</span>';}
+  return '<span class="tflat">stable depuis '+a.d+'</span>';
+}
+function update(){
+  const all=buildSections();let total=0,have=0,evo=0,rh="";
+  document.querySelectorAll("section").forEach((el,si)=>{
+    const players=all[si].players;const h=players.filter(p=>owned.has(p.id)).length;
+    total+=players.length;have+=h;players.forEach(p=>{if(isLow(p.id))evo++;});
+    el.querySelector(".seccount").textContent=h+"/"+players.length;
+    rh+='<button class="rchip'+(h===players.length?" full":"")+'" data-si="'+si+'"><span class="rl">'+SECABBR[si]+'</span> <b>'+h+'</b>/'+players.length+'</button>';
+  });
+  document.getElementById("recap").innerHTML=rh;
+  document.getElementById("owned").textContent=have;document.getElementById("total").textContent="/ "+total;
+  const pct=total?Math.round(have/total*100):0;document.getElementById("pct").textContent=pct+"%";document.getElementById("fill").style.width=pct+"%";
+  document.getElementById("evoBtn").textContent=evo>0?("À évoluer · "+evo):"À évoluer";
+  updateWantCount();
+}
+function applyFilter(){
+  let anyGlobal=false;
+  document.querySelectorAll("section").forEach(s=>{
+    let any=false;
+    s.querySelectorAll(".chip").forEach(c=>{
+      const id=c.dataset.id;
+      const mQ=!query||c.dataset.name.includes(query);
+      const mF=!filterOwned||owned.has(id);
+      const mE=!filterEvo||isLow(id);
+      const mW=!filterWant||wanted.has(id);
+      const mC=!fChamp||(c.dataset.lg||"").split(",").includes(fChamp);
+      const mN=!fNat||c.dataset.c===fNat;
+      const mT=!fType||c.dataset.t===fType;
+      const show=mQ&&mF&&mE&&mW&&mC&&mN&&mT;c.classList.toggle("hidden",!show);if(show)any=true;
+    });
+    s.classList.toggle("hidden",!any);if(any)anyGlobal=true;
+  });
+  let e=document.getElementById("emptyMsg");
+  if(!anyGlobal){if(!e){e=document.createElement("div");e.id="emptyMsg";e.className="empty";main.appendChild(e);}e.textContent="Aucun joueur pour ces filtres.";}
+  else if(e)e.remove();
+}
+function addCustom(){
+  const name=document.getElementById("f-name").value.trim();if(!name){document.getElementById("f-name").focus();return;}
+  const sec=parseInt(selSec.value,10);const pos=document.getElementById("f-pos").value.trim();
+  let o=document.getElementById("f-ovr").value.trim();const lg=document.getElementById("f-lg").value;
+  const id=name;
+  if(custom.some(c=>c.id===id)||BASE.some(s=>s[1].some(p=>p[0]===id))){alert("« "+name+" » est déjà dans la liste.");return;}
+  custom.push({id,n:name,p:pos,c:"",lg,sec});owned.add(id);
+  if(o)ovr[id]=Math.max(40,Math.min(99,parseInt(o,10)));
+  saveCustom();saveOwned();saveOvr();closeSheet();render();
+}
+function removeCustom(id){custom=custom.filter(c=>c.id!==id);owned.delete(id);delete ovr[id];saveCustom();saveOwned();saveOvr();render();}
+
+async function load(){
+  await store.init();storageOK=(store.mode!=="memory");document.getElementById("warnbar").classList.toggle("show",!storageOK);
+  let hadOwned=false;
+  try{const v=await store.get(KEY);if(v){owned=new Set(JSON.parse(v));hadOwned=true;}}catch(e){}
+  if(hadOwned){
+    try{const v=await store.get(CKEY);if(v)custom=JSON.parse(v);}catch(e){}
+    custom=custom.filter(c=>!BASE_NAMES.has(c.id));
+    try{const v=await store.get(OKEY);if(v)ovr=JSON.parse(v);}catch(e){}
+    try{const v=await store.get(MKEY);if(v)myteam=JSON.parse(v);}catch(e){}
+    try{const v=await store.get(WKEY);if(v)wanted=new Set(JSON.parse(v));}catch(e){}
+    try{const v=await store.get(WPKEY);if(v)priceMap=JSON.parse(v);}catch(e){}
+    try{const v=await store.get(EVOKEY);if(v)evoSet=new Set(JSON.parse(v));}catch(e){}
+  } else {
+    const hs=readHash();
+    if(hs){loadFromState(hs);}
+    else{owned=new Set(DEFAULT_OWNED);}
+    store.set(KEY,JSON.stringify([...owned]));store.set(WKEY,JSON.stringify([...wanted]));
+    store.set(EVOKEY,JSON.stringify([...evoSet]));store.set(OKEY,JSON.stringify(ovr));
+    store.set(WPKEY,JSON.stringify(priceMap));store.set(MKEY,JSON.stringify(myteam));store.set(CKEY,JSON.stringify(custom));
+  }
+  updateWantCount();render();renderWishList();writeHash();
+}
+async function saveWanted(){if(await store.set(WKEY,JSON.stringify([...wanted])))flashSaved();}
+async function saveOwned(){if(await store.set(KEY,JSON.stringify([...owned])))flashSaved();}
+async function saveCustom(){if(await store.set(CKEY,JSON.stringify(custom)))flashSaved();}
+async function saveOvr(){if(await store.set(OKEY,JSON.stringify(ovr)))flashSaved();}
+
+document.getElementById("search").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();applyFilter();});
+champSel.addEventListener("change",e=>{fChamp=e.target.value;e.target.classList.toggle("act",!!fChamp);applyFilter();});
+natSel.addEventListener("change",e=>{fNat=e.target.value;e.target.classList.toggle("act",!!fNat);applyFilter();});
+document.getElementById("typeSel").addEventListener("change",e=>{fType=e.target.value;e.target.classList.toggle("act",!!fType);applyFilter();});
+document.getElementById("filterBtn").addEventListener("click",e=>{filterOwned=!filterOwned;e.target.classList.toggle("on",filterOwned);e.target.textContent=filterOwned?"Tout afficher":"Possédées";applyFilter();});
+document.getElementById("evoBtn").addEventListener("click",e=>{filterEvo=!filterEvo;e.target.classList.toggle("on",filterEvo);applyFilter();});
+document.getElementById("wantBtn").addEventListener("click",e=>{filterWant=!filterWant;e.target.classList.toggle("on",filterWant);document.getElementById("priceBox").classList.toggle("show",filterWant);if(filterWant)renderWishList();applyFilter();});
+document.getElementById("recap").addEventListener("click",e=>{const ch=e.target.closest(".rchip");if(!ch)return;const secs=document.querySelectorAll("section");const s=secs[+ch.dataset.si];if(s)s.scrollIntoView({behavior:"smooth",block:"start"});});
+document.getElementById("resetBtn").addEventListener("click",()=>{if(owned.size===0)return;if(confirm("Décocher toutes les cartes ? (générales et ajouts conservés)")){owned.clear();saveOwned();render();}});
+const scrim=document.getElementById("scrim");
+function openSheet(){["f-name","f-pos","f-ovr"].forEach(i=>document.getElementById(i).value="");document.getElementById("f-lg").value="";scrim.classList.add("open");setTimeout(()=>document.getElementById("f-name").focus(),50);}
+function closeSheet(){scrim.classList.remove("open");}
+document.getElementById("addBtn").addEventListener("click",openSheet);
+document.getElementById("f-cancel").addEventListener("click",closeSheet);
+document.getElementById("f-save").addEventListener("click",addCustom);
+scrim.addEventListener("click",e=>{if(e.target===scrim)closeSheet();});
+document.getElementById("f-name").addEventListener("keydown",e=>{if(e.key==="Enter")addCustom();});
+// ===== XI types par championnat =====
+// formation 4-3-3, ordre : GK, LB, CB, CB, RB, MCg, MC, MCd, AG, BU, AD
+const FORM=[[50,92],[15,72],[38,77],[62,77],[85,72],[26,50],[50,55],[74,50],[20,24],[50,16],[80,24]];
+const XI={
+  ENG:{nom:"Premier League",xi:["Peter Schmeichel","Ashley Cole","Rio Ferdinand","Nemanja Vidić","Vincent Kompany","Steven Gerrard","Paul Scholes","Frank Lampard","Thierry Henry","Alan Shearer","Wayne Rooney"]},
+  ESP:{nom:"La Liga",xi:["Iker Casillas","Roberto Carlos","Carles Puyol","Fernando Hierro","Míchel Salgado","Xavi","Andrés Iniesta","Toni Kroos","Ronaldinho","Ronaldo Nazário","Luis Figo"]},
+  ITA:{nom:"Serie A",xi:["Gianluigi Buffon","Paolo Maldini","Alessandro Nesta","Fabio Cannavaro","Cafú","Andrea Pirlo","Pavel Nedvěd","Zinédine Zidane","Kaká","Andriy Shevchenko","Roberto Baggio"]},
+  GER:{nom:"Bundesliga",xi:["Oliver Kahn","Bixente Lizarazu","Jürgen Kohler","Lothar Matthäus","Philipp Lahm","Bastian Schweinsteiger","Toni Kroos","Tomáš Rosický","Franck Ribéry","Gerd Müller","Arjen Robben"]},
+  ROW:{nom:"Reste du monde",xi:["Lev Yashin","Roberto Carlos","Ronald Koeman","Ricardo Carvalho","Carlos Alberto","Sócrates","Frank Rijkaard","Zico","Eusébio","Pelé","Garrincha"]}
+};
+const SLOT=["GK","LB","CB","CB","RB","MC","MC","MC","AG","BU","AD"];
+const NAMEMAP={};BASE.forEach(s=>s[1].forEach(p=>{NAMEMAP[p[0]]={p:p[1],t:p[4]};}));
+let curLg="ENG";
+
+const xiScrim=document.getElementById("xiScrim"),pitch=document.getElementById("pitch");
+const xiTabs=document.getElementById("xiTabs");
+Object.keys(XI).forEach(code=>{
+  const b=document.createElement("button");b.className="xiTab";b.dataset.code=code;b.textContent=XI[code].nom;
+  b.addEventListener("click",()=>{curLg=code;renderPitch();});
+  xiTabs.appendChild(b);
+});
+function short(n){return n.length>13?n.split(" ").slice(-1)[0]:n;}
+function renderPitch(){
+  xiTabs.querySelectorAll(".xiTab").forEach(t=>t.classList.toggle("on",t.dataset.code===curLg));
+  document.getElementById("formBar").style.display=(curLg==="MINE")?"flex":"none";
+  pitch.querySelectorAll(".tok").forEach(t=>t.remove());
+  if(curLg==="MINE"){renderBuilder();return;}
+  document.getElementById("xiName").textContent="XI "+XI[curLg].nom;
+  const list=XI[curLg].xi;let have=0;
+  list.forEach((name,i)=>{
+    const info=NAMEMAP[name]||{p:"",t:"I"};
+    const has=owned.has(name);if(has)have++;
+    const o=ovr[name];
+    const tok=document.createElement("div");
+    tok.className="tok"+(has?" have":"")+(has&&o!=null?" hasov":"");
+    tok.style.left=FORM[i][0]+"%";tok.style.top=FORM[i][1]+"%";
+    const initials=name.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
+    tok.innerHTML='<div class="disc">'+(has?"✓":initials)+'<span class="ov">'+(o!=null?o:"")+'</span></div>'+
+      '<div class="pos">'+SLOT[i]+(info.t==="H"?" · H":"")+'</div><div class="nm2">'+short(name)+'</div>';
+    tok.addEventListener("click",()=>{
+      if(owned.has(name))owned.delete(name);else owned.add(name);
+      saveOwned();renderPitch();render();
+    });
+    pitch.appendChild(tok);
+  });
+  document.getElementById("xiSub").innerHTML="Tu possèdes <b>"+have+"/11</b> de ce onze · touche un joueur pour le cocher";
+}
+function openXI(){xiScrim.classList.add("open");renderPitch();}
+function closeXI(){xiScrim.classList.remove("open");}
+
+// ===== Constructeur "Mon équipe" =====
+const FORMATIONS={
+ "4-3-3":[[50,92,"GK"],[15,72,"DG"],[38,76,"DC"],[62,76,"DC"],[85,72,"DD"],[28,50,"MC"],[50,54,"MC"],[72,50,"MC"],[20,24,"AG"],[50,16,"BU"],[80,24,"AD"]],
+ "4-4-2":[[50,92,"GK"],[15,72,"DG"],[38,76,"DC"],[62,76,"DC"],[85,72,"DD"],[14,48,"MG"],[40,50,"MC"],[60,50,"MC"],[86,48,"MD"],[38,20,"BU"],[62,20,"BU"]],
+ "4-2-3-1":[[50,92,"GK"],[15,72,"DG"],[38,76,"DC"],[62,76,"DC"],[85,72,"DD"],[36,57,"MDC"],[64,57,"MDC"],[18,34,"AG"],[50,38,"MOC"],[82,34,"AD"],[50,16,"BU"]],
+ "3-5-2":[[50,92,"GK"],[28,76,"DC"],[50,78,"DC"],[72,76,"DC"],[9,50,"MG"],[34,54,"MC"],[50,56,"MC"],[66,54,"MC"],[91,50,"MD"],[38,20,"BU"],[62,20,"BU"]],
+ "5-3-2":[[50,92,"GK"],[10,66,"DG"],[30,78,"DC"],[50,80,"DC"],[70,78,"DC"],[90,66,"DD"],[30,50,"MC"],[50,54,"MC"],[70,50,"MC"],[38,22,"BU"],[62,22,"BU"]]
+};
+const ELIG={GK:["GK"],DG:["LB","LWB","LM"],DD:["RB","RWB","RM"],DC:["CB"],MC:["CM","CDM","CAM"],MDC:["CDM","CM"],MOC:["CAM","CM"],MG:["LM","LW","LWB"],MD:["RM","RW","RWB"],AG:["LW","LM","LWB"],AD:["RW","RM","RWB"],BU:["ST","CF"]};
+const MKEY="fc26-myteam-v1";
+let myteam={formation:"4-3-3",squads:{}};
+function infoOf(n){if(NAMEMAP[n])return NAMEMAP[n];const c=custom.find(x=>x.id===n);return {p:c?(c.p||""):"",t:"I"};}
+function inits(n){return n.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();}
+function eligible(pp,sp){const t=(pp||"").split("/");const a=ELIG[sp]||[];return t.some(x=>a.includes(x));}
+
+const mineBtn=document.createElement("button");mineBtn.className="xiTab";mineBtn.dataset.code="MINE";mineBtn.textContent="★ Mon équipe";
+mineBtn.addEventListener("click",()=>{curLg="MINE";renderPitch();});xiTabs.appendChild(mineBtn);
+const formBar=document.getElementById("formBar");
+Object.keys(FORMATIONS).forEach(f=>{const c=document.createElement("button");c.className="formChip";c.dataset.f=f;c.textContent=f;
+  c.addEventListener("click",()=>{myteam.formation=f;saveMyteam();renderPitch();});formBar.appendChild(c);});
+const clrChip=document.createElement("button");clrChip.className="formChip clear";clrChip.textContent="Vider";
+clrChip.addEventListener("click",()=>{if(confirm("Vider cette équipe ?")){myteam.squads[myteam.formation]={};saveMyteam();renderPitch();}});formBar.appendChild(clrChip);
+
+function renderBuilder(){
+  document.getElementById("xiName").textContent="Mon équipe";
+  formBar.querySelectorAll(".formChip").forEach(c=>{if(c.dataset.f)c.classList.toggle("on",c.dataset.f===myteam.formation);});
+  const slots=FORMATIONS[myteam.formation];const sq=myteam.squads[myteam.formation]||{};let filled=0;
+  slots.forEach((s,i)=>{
+    const x=s[0],y=s[1],pos=s[2];const name=sq[i];if(name)filled++;
+    const o=name!=null?ovr[name]:null;
+    const tok=document.createElement("div");
+    tok.className="tok"+(name?" have":"")+(name&&o!=null?" hasov":"");
+    tok.style.left=x+"%";tok.style.top=y+"%";
+    const disc=name?'<div class="disc">'+inits(name)+'<span class="ov">'+(o!=null?o:"")+'</span></div>':'<div class="disc empty">＋</div>';
+    tok.innerHTML=disc+'<div class="pos">'+pos+'</div><div class="nm2">'+(name?short(name):"")+'</div>';
+    tok.addEventListener("click",()=>openPicker(i,pos));
+    pitch.appendChild(tok);
+  });
+  document.getElementById("xiSub").innerHTML="Dispositif <b>"+myteam.formation+"</b> · <b>"+filled+"/11</b> placés · touche un poste pour choisir parmi tes joueurs cochés";
+}
+
+// sélecteur de joueur
+let pickSlot=null,pickPos="",pickQuery="";
+const pickScrim=document.getElementById("pickScrim");
+function openPicker(i,pos){pickSlot=i;pickPos=pos;document.getElementById("pickPos").textContent="Poste : "+pos;
+  document.getElementById("pickSearch").value="";pickQuery="";buildPickList();pickScrim.classList.add("open");}
+function closePicker(){pickScrim.classList.remove("open");}
+function buildPickList(){
+  const listEl=document.getElementById("pickList");listEl.innerHTML="";
+  const sq=myteam.squads[myteam.formation]||{};
+  const used=new Set(Object.keys(sq).filter(k=>+k!==pickSlot).map(k=>sq[k]));
+  let arr=[...owned].map(n=>{const inf=infoOf(n);return {n,p:inf.p,elig:eligible(inf.p,pickPos),used:used.has(n)};});
+  arr.sort((a,b)=>(b.elig-a.elig)||a.n.localeCompare(b.n));
+  if(pickQuery)arr=arr.filter(a=>a.n.toLowerCase().includes(pickQuery));
+  document.getElementById("pClearWrap").style.display=sq[pickSlot]?"block":"none";
+  if(arr.length===0){listEl.innerHTML='<div class="pEmpty">Aucun joueur coché'+(pickQuery?" pour cette recherche":"")+'. Coche d\'abord des joueurs dans la liste principale pour pouvoir les aligner.</div>';return;}
+  arr.forEach(a=>{
+    const it=document.createElement("div");it.className="pItem"+(a.elig?" elig":"")+(a.used?" used":"");
+    const ov=ovr[a.n]!=null?ovr[a.n]:"";
+    it.innerHTML='<span class="pn">'+a.n+(a.used?' <span class="usedtag">déjà placé</span>':'')+'</span><span class="pp">'+(a.p||"")+'</span><span class="pov">'+ov+'</span>';
+    it.addEventListener("click",()=>assignPick(a.n));listEl.appendChild(it);
+  });
+}
+function assignPick(name){const sq=myteam.squads[myteam.formation]||(myteam.squads[myteam.formation]={});
+  Object.keys(sq).forEach(k=>{if(sq[k]===name)delete sq[k];});sq[pickSlot]=name;saveMyteam();closePicker();renderPitch();}
+function clearPick(){const sq=myteam.squads[myteam.formation];if(sq)delete sq[pickSlot];saveMyteam();closePicker();renderPitch();}
+async function saveMyteam(){await store.set(MKEY,JSON.stringify(myteam));flashSaved();}
+document.getElementById("pickSearch").addEventListener("input",e=>{pickQuery=e.target.value.trim().toLowerCase();buildPickList();});
+document.getElementById("pClear").addEventListener("click",clearPick);
+document.getElementById("pickClose").addEventListener("click",closePicker);
+pickScrim.addEventListener("click",e=>{if(e.target===pickScrim)closePicker();});
+
+document.getElementById("xiBtn").addEventListener("click",openXI);
+document.getElementById("xiClose").addEventListener("click",closeXI);
+
+// ===== Extraire / Importer =====
+function buildExportText(){
+  const secs=buildSections();let total=0;secs.forEach(s=>total+=s.players.length);
+  const L=["=== MA COLLEC FC 26 ===","Possédées : "+owned.size+" / "+total,""];
+  secs.forEach((s,si)=>{
+    const got=s.players.filter(p=>owned.has(p.id));
+    if(got.length){const names=got.map(p=>p.n+(ovr[p.id]!=null?" ("+ovr[p.id]+")":"")).join(", ");
+      L.push("["+SECABBR[si]+"] "+got.length+"/"+s.players.length+" : "+names);}
+  });
+  if(wanted.size){L.push("");L.push("★ ENVIES ("+wanted.size+") :");let tot=0;
+    [...wanted].forEach(id=>{const pm=priceMap[id]||{};tot+=parsePrice(pm.p);
+      const extra=(pm.v?" ["+pm.v+"]":"")+(pm.p?" — "+pm.p:"");L.push("  - "+id+extra);});
+    L.push("Total estimé des envies : "+fmtPrice(tot)+" coins");}
+  const backup={o:[...owned],v:ovr,w:[...wanted],c:custom,m:myteam,pm:priceMap,e:[...evoSet]};
+  L.push("");L.push("--- SAUVEGARDE (garde cette ligne pour réimporter) ---");L.push("FC26|"+JSON.stringify(backup));
+  return L.join("\n");
+}
+const expScrim=document.getElementById("expScrim");
+function openExport(){document.getElementById("expText").value=buildExportText();document.getElementById("impText").value="";expScrim.classList.add("open");}
+function closeExport(){expScrim.classList.remove("open");}
+function copyExport(){const ta=document.getElementById("expText");ta.focus();ta.select();ta.setSelectionRange(0,999999);
+  let ok=false;try{document.execCommand("copy");ok=true;}catch(e){}
+  try{if(navigator.clipboard)navigator.clipboard.writeText(ta.value);ok=true;}catch(e){}
+  showToast(ok?"Copié ✓":"Sélectionne puis copie");}
+function doImport(){
+  const st=document.getElementById("impStatus");
+  let raw=document.getElementById("impText").value.trim();
+  if(!raw){st.style.color="#e3a55c";st.textContent="Colle d'abord ton code FC26|… dans le cadre ci-dessus.";return;}
+  raw=raw.replace(/[\u201C\u201D\u201E\u201F\u2033\u2036]/g,'"').replace(/[\u2018\u2019\u201A\u201B\u2032\u2035]/g,"'");
+  const i=raw.indexOf("FC26|");if(i>=0)raw=raw.slice(i+5).trim();
+  let data;try{data=JSON.parse(raw);}catch(e){const a=raw.indexOf("{"),b=raw.lastIndexOf("}");
+    if(a>=0&&b>a){try{data=JSON.parse(raw.slice(a,b+1));}catch(e2){}}}
+  if(!data){st.style.color="#e06a6a";st.textContent="Code non reconnu. Colle bien toute la ligne qui commence par FC26|.";return;}
+  owned=new Set(data.o||[]);ovr=data.v||{};wanted=new Set(data.w||[]);
+  custom=(data.c||[]).filter(c=>!BASE_NAMES.has(c.id));myteam=data.m||{formation:"4-3-3",squads:{}};
+  priceMap=data.pm||{};evoSet=new Set(data.e||[]);
+  saveOwned();saveOvr();saveWanted();saveCustom();saveMyteam();savePrices();saveEvo();
+  updateWantCount();render();renderWishList();
+  st.style.color="#bfe6a3";st.textContent="✓ Restauré : "+owned.size+" joueurs cochés.";
+  showToast("Restauré ✓");setTimeout(closeExport,1000);
+}
+document.getElementById("exportBtn").addEventListener("click",openExport);
+document.getElementById("exp-close").addEventListener("click",closeExport);
+document.getElementById("exp-copy").addEventListener("click",copyExport);
+document.getElementById("imp-do").addEventListener("click",doImport);
+expScrim.addEventListener("click",e=>{if(e.target===expScrim)closeExport();});
+
+// ===== Synchro cloud par code secret (Supabase, sans compte) =====
+const SYNCKEY="fc26-sync-code";
+let syncCode=null;
+function persistLocalAll(){
+  store.set(KEY,JSON.stringify([...owned]));store.set(WKEY,JSON.stringify([...wanted]));
+  store.set(EVOKEY,JSON.stringify([...evoSet]));store.set(OKEY,JSON.stringify(ovr));
+  store.set(WPKEY,JSON.stringify(priceMap));store.set(MKEY,JSON.stringify(myteam));store.set(CKEY,JSON.stringify(custom));
+}
+function scheduleCloud(){if(!supa||!syncCode)return;clearTimeout(cloudT);cloudT=setTimeout(pushCloud,700);}
+async function pushCloud(){if(!supa||!syncCode)return;
+  try{await supa.from("collections").upsert({code:syncCode,data:stateObj(),updated_at:new Date().toISOString()});}catch(e){}}
+async function pullCloud(){if(!supa||!syncCode)return;
+  try{const {data,error}=await supa.from("collections").select("data").eq("code",syncCode).maybeSingle();
+    if(!error&&data&&data.data){loadFromState(data.data);persistLocalAll();updateWantCount();render();renderWishList();}
+    else{await pushCloud();}}catch(e){}}
+async function cloudInit(){if(!supa)return;
+  try{const c=localStorage.getItem(SYNCKEY);if(c){syncCode=c;await pullCloud();}}catch(e){}
+  updateAccountUI();
+}
+function updateAccountUI(){const b=document.getElementById("acctBtn");
+  if(!SYNC_ON){b.textContent="☁ Compte";b.classList.remove("on");return;}
+  b.textContent=syncCode?"☁ Synchro ✓":"☁ Synchro";b.classList.toggle("on",!!syncCode);}
+const authScrim=document.getElementById("authScrim");
+function openAuth(){const msg=document.getElementById("authMsg");msg.textContent="";
+  const info=document.getElementById("authInfo");
+  if(!SYNC_ON){info.innerHTML="La synchro n'est pas encore configurée. Colle ton <b>URL Supabase</b> et ta <b>clé anon</b> tout en haut du script, puis héberge le fichier. Sans ça, l'outil marche en local sur cet appareil.";
+    document.getElementById("authForm").style.display="none";document.getElementById("authWhenIn").style.display="none";}
+  else if(syncCode){info.innerHTML="Ta collec est synchronisée. Sur tes autres appareils, ouvre le site et entre <b>le même code</b>.";
+    document.getElementById("authForm").style.display="none";document.getElementById("authWhenIn").style.display="block";
+    document.getElementById("authWho").textContent="Code actif : "+syncCode;}
+  else{info.innerHTML="Choisis un <b>code secret</b> (invente-le) et tape-le pareil sur PC, tablette et téléphone : ta collec se retrouvera sur tous. Pas d'email, pas de compte.";
+    document.getElementById("authForm").style.display="block";document.getElementById("authWhenIn").style.display="none";
+    document.getElementById("syncCode").value="";}
+  authScrim.classList.add("open");}
+function closeAuth(){authScrim.classList.remove("open");}
+async function doSyncGo(){const c=document.getElementById("syncCode").value.trim().toLowerCase().replace(/\s+/g,"-");
+  const m=document.getElementById("authMsg");if(c.length<4){m.style.color="#e3a55c";m.textContent="Choisis un code d'au moins 4 caractères.";return;}
+  m.style.color="var(--muted)";m.textContent="Connexion…";syncCode=c;
+  try{localStorage.setItem(SYNCKEY,c);}catch(e){}
+  await pullCloud();updateAccountUI();m.style.color="#bfe6a3";m.textContent="Synchro activée ✓";setTimeout(closeAuth,700);}
+function doSyncStop(){syncCode=null;try{localStorage.removeItem(SYNCKEY);}catch(e){}updateAccountUI();closeAuth();}
+document.getElementById("acctBtn").addEventListener("click",openAuth);
+document.getElementById("auth-close").addEventListener("click",closeAuth);
+document.getElementById("sync-go").addEventListener("click",doSyncGo);
+document.getElementById("sync-stop").addEventListener("click",doSyncStop);
+document.getElementById("syncCode").addEventListener("keydown",e=>{if(e.key==="Enter")doSyncGo();});
+authScrim.addEventListener("click",e=>{if(e.target===authScrim)closeAuth();});
+
+load().then(()=>{if(SYNC_ON)cloudInit();else updateAccountUI();});
+</script>
+</body>
+</html>
